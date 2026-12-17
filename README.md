@@ -17,7 +17,7 @@ this program's source as the single entry text to
 The program itself:
 
 ```js
-// Keep the first record per id, then sort by ascending numeric id.
+// Dedupe by id (first wins), sort by id, print JSON: stdin -> stdout.
 const fs = require("node:fs");
 
 // Read all of stdin; input is always one valid JSON array.
@@ -36,7 +36,7 @@ const sorted = [...firstById.values()].sort((a, b) =>
   a.id < b.id ? -1 : 1
 );
 
-// Write only the resulting JSON array, every field untouched.
+// Print only the JSON array; no logging, fields untouched.
 process.stdout.write(JSON.stringify(sorted) + "\n");
 ```
 

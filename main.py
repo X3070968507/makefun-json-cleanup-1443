@@ -13,7 +13,7 @@ import os
 # The submitted program. It indexes records by id in a single pass
 # with a Map (first occurrence wins), then sorts with a direct
 # comparison so negatives and large safe integers order exactly.
-PROGRAM = """// Keep the first record per id, then sort by ascending numeric id.
+PROGRAM = """// Dedupe by id (first wins), sort by id, print JSON: stdin -> stdout.
 const fs = require("node:fs");
 
 // Read all of stdin; input is always one valid JSON array.
@@ -32,7 +32,7 @@ const sorted = [...firstById.values()].sort((a, b) =>
   a.id < b.id ? -1 : 1
 );
 
-// Write only the resulting JSON array, every field untouched.
+// Print only the JSON array; no logging, fields untouched.
 process.stdout.write(JSON.stringify(sorted) + "\\n");
 """
 
