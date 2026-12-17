@@ -37,20 +37,28 @@ process.stdout.write(JSON.stringify(sorted) + "\\n");
 """
 
 
-def write_entry():
-    """Write PROGRAM to /output/entry.txt, falling back locally."""
-    try:
-        os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
-        with open(path, "w", encoding="utf-8", newline="\n") as handle:
-            handle.write(PROGRAM)
-    except OSError:
-        os.makedirs("output", exist_ok=True)
-        path = os.path.join("output", "entry.txt")
-        with open(path, "w", encoding="utf-8", newline="\n") as handle:
-            handle.write(PROGRAM)
+def _write(path):
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(PROGRAM)
     os.chmod(path, 0o644)
     return path
+
+
+def write_entry():
+    """Write PROGRAM to /output/entry.txt, falling back locally.
+
+    The gate accepts one UTF-8 text of 1 to 1000 characters that is
+    not only whitespace, so validate the embedded program before
+    writing anything.
+    """
+    if not 1 <= len(PROGRAM) <= 1000 or not PROGRAM.strip():
+        raise ValueError("entry text must be 1-1000 non-blank characters")
+    try:
+        os.makedirs("/output", exist_ok=True)
+        return _write("/output/entry.txt")
+    except OSError:
+        os.makedirs("output", exist_ok=True)
+        return _write(os.path.join("output", "entry.txt"))
 
 
 if __name__ == "__main__":
